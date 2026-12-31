@@ -11,8 +11,16 @@
 <meta property="og:url" content="https://0lus.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23b3123f' d='M2 26h4v4H2zM9 20h5v10H9zM17 12h6v18h-6zM26 2h5v28h-5z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js" defer></script>
 </head>
 <body>
+<!-- guide:bar -->
+<div class="gd-bar" role="navigation" aria-label="About this site">
+<p><strong>0lus</strong> <span>Turn one size, one ratio and one colour into a full set of design values.</span></p>
+<div><button type="button" data-goto="gd-what">What it is</button><button type="button" data-goto="gd-how">How it works</button><button type="button" data-goto="gd-examples">Examples</button><button type="button" data-goto="gd-questions">Questions</button><a href="https://github.com/0lus/0lus.github.io">GitHub</a></div>
+</div>
+<!-- /guide:bar -->
 <div class="shell">
 <form id="form" autocomplete="off">
   <h1>Design scale generator</h1>
@@ -48,6 +56,36 @@
     <p>Each type size is the base multiplied by the ratio once per step. Sizes export in rem, counting 16px as 1rem.</p>
     <p>The ramp keeps your colour's hue and solves each step for a fixed contrast against white. Steps 600 to 950 always reach at least 4.5:1 on white, and 700 to 950 do on step 100 too. Your exact colour is exported separately, since it may fall between steps.</p>
     <p>Contrast uses the WCAG 2 formula. It checks colour pairs only, not a finished design.</p></section>
+<!-- guide -->
+<div class="gd" role="region" aria-label="Guide">
+<div class="gd-sec" id="gd-what" tabindex="-1"><h2>What is a design scale?</h2><div>
+<p class="gd-lead">A design scale is a short, fixed list of values that a website or app picks from: a few text sizes, a few gaps and a few shades of one colour. Choosing from a list keeps pages consistent, because nobody has to invent 17px here and 19px there.</p>
+<p>0lus works the list out for you. You give it a starting text size, how fast sizes should grow, a spacing unit and your brand colour. It gives back type sizes with line heights, spacing steps and an 11-step colour ramp, ready to paste into code.</p>
+<h3>Who it’s for</h3>
+<ul><li>Developers starting a site without a designer</li><li>Designers who want the numbers behind a type scale</li><li>Teams moving to CSS variables or Tailwind v4</li></ul></div></div>
+<div class="gd-sec" id="gd-how" tabindex="-1"><h2>How it works</h2>
+<ol><li><h3>Set the base</h3><p>Enter your body text size, usually 16px. Every other size is worked out from it.</p></li>
+<li><h3>Pick a ratio</h3><p>Each step up is the size below it times the ratio. 1.2 is gentle, 1.5 is dramatic.</p></li>
+<li><h3>Add your colour</h3><p>The hue stays the same while each step is solved for a set contrast against white.</p></li>
+<li><h3>Export</h3><p>Copy CSS variables, a Tailwind v4 theme or JSON tokens, or share the settings as a link.</p></li></ol></div>
+<div class="gd-sec" id="gd-examples" tabindex="-1"><h2>Examples</h2><div class="gd-exs">
+<div class="gd-ex"><h3>A calm documentation site</h3><p class="gd-l">You enter</p><pre tabindex="0">Base 18px, ratio 1.2
+Spacing unit 4px
+Colour #0b7a75</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">--text-base: 1.125rem;
+--text-lg: 1.35rem;
+--text-xl: 1.62rem;
+--space-4: 1rem;
+--color-brand-600: #177f7a;</pre><p>18 × 1.2 is 21.6px, which is 1.35rem.</p></div>
+<div class="gd-ex"><h3>White text on a button</h3><p class="gd-l">You enter</p><pre tabindex="0">Brand colour ramp, step 600 or darker</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">At least 4.5:1 against white</pre><p>That is the WCAG AA level for normal text, so steps 600 to 950 are safe behind white labels.</p></div></div></div>
+<div class="gd-sec" id="gd-questions" tabindex="-1"><h2>Questions</h2><div>
+<h3>Which ratio should I choose?</h3>
+<p>For apps and documentation, start at 1.2 or 1.25. For a landing page with big headlines, try 1.333 or more. Watch the sample text change and stop when headings are clearly different without shouting.</p>
+<h3>Why is my exact colour not in the ramp?</h3>
+<p>The ramp aims at fixed contrast steps, and your colour may fall between two of them. It is exported separately under its own name.</p>
+<h3>Does it cover dark mode?</h3>
+<p>It makes one ramp. The ramp runs from very light to very dark, so you can use the light end for text on dark backgrounds, but you choose those pairs yourself.</p></div></div>
+</div>
+<!-- /guide -->
   <footer><p>Not affiliated with Tailwind Labs. Open source under MIT. <a href="https://github.com/0lus/0lus.github.io">Code and issues on GitHub</a></p></footer>
 </main>
 </div>
